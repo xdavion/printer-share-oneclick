@@ -1,0 +1,58 @@
+name: Build & Release Windows App
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publish single-file Windows x64 executable
+        shell: pwsh
+        run: |
+          $tag = if ($env:GITHUB_REF_NAME -match '^v') { $env:GITHUB_REF_NAME } else { 'v1.0.0' }
+          $ver = $tag.TrimStart('v', 'V')
+          dotnet publish "src/PrinterShareOneClick/PrinterShareOneClick.csproj" `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:DebugType=none `
+            -p:DebugSymbols=false `
+            -p:Version=$ver `
+            -p:AssemblyVersion="$ver.0" `
+            -p:FileVersion="$ver.0" `
+            -o publish-out
+
+          New-Item -ItemType Directory -Force -Path release-assets | Out-Null
+          $exe = Get-ChildItem publish-out -Filter "*.exe" | Select-Object -First 1
+          if (-not $exe) { throw "Published executable not found!" }
+
+          $dest = "release-assets/PrinterShareOneClick-$tag-win-x64.exe"
+          Copy-Item $exe.FullName $dest
+          $hash = (Get-FileHash $dest -Algorithm SHA256).Hash
+          "$hash  $(Split-Path $dest -Leaf)" | Out-File "release-assets/SHA256SUMS.txt" -Encoding ascii
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-assets/*.exe
+            release-assets/SHA256SUMS.txt

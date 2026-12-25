@@ -1,0 +1,27 @@
+# Build outputs
+bin/
+obj/
+publish-out/
+release-assets/
+backups/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+*.user
+*.suo
+*.cache
+
+# Signing & secrets (never commit)
+*.jks
+*.keystore
+*.pfx
+*.snk
+*.env
+local.properties
+secrets.json
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
