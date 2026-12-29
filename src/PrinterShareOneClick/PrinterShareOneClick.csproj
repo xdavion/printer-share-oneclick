@@ -11,10 +11,10 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\app-icon.ico</ApplicationIcon>
     <Product>Printer Share OneClick</Product>
-    <Company>deathhc</Company>
-    <Authors>deathhc</Authors>
+    <Company>xdavion</Company>
+    <Authors>xdavion</Authors>
     <Description>1-Click Windows Printer Sharing &amp; 1-Click Fix Error Sharing (0x0000011b, 0x00000709, 0x00000bcb, Win11 24H2 SMB)</Description>
-    <Copyright>Copyright © 2026 deathhc</Copyright>
+    <Copyright>Copyright © 2026 xdavion</Copyright>
     <Version>1.0.0</Version>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <FileVersion>1.0.0.0</FileVersion>

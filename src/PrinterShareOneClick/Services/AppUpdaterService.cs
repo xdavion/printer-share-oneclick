@@ -20,7 +20,7 @@ public sealed record ReleaseUpdateInfo(
 
 public sealed class AppUpdaterService
 {
-    public const string DefaultOwner = "deathhc";
+    public const string DefaultOwner = "xdavion";
     public const string DefaultRepo = "printer-share-oneclick";
 
     private readonly string _owner;
