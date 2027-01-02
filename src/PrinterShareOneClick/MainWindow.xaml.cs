@@ -31,7 +31,9 @@ public partial class MainWindow : Window
         HealthItemsControl.ItemsSource = _healthItems;
         RemotePrintersListBox.ItemsSource = _remotePrinters;
 
-        VersionPillText.Text = $"v{AppUpdaterService.GetCurrentVersion()}";
+        var ver = AppUpdaterService.GetCurrentVersion();
+        VersionPillText.Text = $"v{ver}";
+        FooterLicenseVersionText.Text = $"MIT License • v{ver}";
         UpdateHeaderHostInfo();
         UpdateAdminBadge();
     }
@@ -621,5 +623,17 @@ public partial class MainWindow : Window
         {
             FooterStatusText.Text = statusMessage;
         }
+    }
+
+    private void OpenDeveloperGitHub_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("https://github.com/xdavion")
+            {
+                UseShellExecute = true
+            });
+        }
+        catch { }
     }
 }

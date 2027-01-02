@@ -17,7 +17,8 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="165"/>
+            <RowDefinition Height="150"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
@@ -50,7 +51,7 @@
                                     BorderThickness="1"
                                     VerticalAlignment="Center">
                                 <TextBlock x:Name="VersionPillText"
-                                           Text="v1.0.0"
+                                           Text="v1.0.1"
                                            FontSize="11"
                                            FontWeight="SemiBold"
                                            Foreground="#38BDF8"/>
@@ -905,6 +906,54 @@
                              Foreground="#38BDF8"
                              BorderThickness="0"
                              VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- DEVELOPER CREDIT FOOTER -->
+        <Border Grid.Row="5"
+                Background="#0D1424"
+                BorderBrush="#1E293B"
+                BorderThickness="0,1,0,0"
+                Padding="20,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="24" Height="24" Stroke="#10B981" StrokeThickness="1.5" Margin="0,0,9,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality">
+                        <Ellipse.Fill>
+                            <ImageBrush ImageSource="pack://application:,,,/Assets/xdavion-avatar.png" Stretch="UniformToFill"/>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <TextBlock VerticalAlignment="Center" FontSize="12">
+                        <Run Text="Developed by " Foreground="#94A3B8"/>
+                        <Run Text="xdavion" Foreground="#F8FAFC" FontWeight="Bold"/>
+                    </TextBlock>
+                    <Border Background="#111827" BorderBrush="#1E293B" BorderThickness="1" CornerRadius="10" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="FooterLicenseVersionText" Text="MIT License • v1.0.1" FontSize="11" FontWeight="SemiBold" Foreground="#94A3B8"/>
+                    </Border>
+                </StackPanel>
+
+                <Button Grid.Column="1" Click="OpenDeveloperGitHub_Click" Cursor="Hand" VerticalAlignment="Center" ToolTip="https://github.com/xdavion">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="PillBd" Background="#111827" BorderBrush="#10B981" BorderThickness="1" CornerRadius="12" Padding="11,4">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Path Data="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                                          Fill="#6EE7B7" Width="12" Height="12" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Find on GitHub ↗" FontSize="11.5" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="PillBd" Property="Background" Value="#1E293B"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
             </Grid>
         </Border>
     </Grid>
